@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async25 - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Static Circuit Background -->
+    <div class="background-circuit"></div>
+
+    <!-- Main Navigation (Hidden on home page, shown on sub-pages) -->
+    <nav class="main-nav">
+        <a href="#home" class="nav-link" data-page="home">首页</a>
+        <a href="#skills" class="nav-link" data-page="skills">技能</a>
+        <a href="#projects" class="nav-link" data-page="projects">项目</a>
+        <a href="#experience" class="nav-link" data-page="experience">经历</a>
+        <a href="#links" class="nav-link" data-page="links">友链</a>
+    </nav>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+        <!-- Home Page -->
+        <div id="page-home" class="page active">
+            <section class="hero-section">
+                <div class="hero-title-group">
+                    <h1 class="hero-title">ASYNC25</h1>
+                    <p class="hero-subtitle">Embedded Engineer</p>
+                </div>
+
+                <!-- Navigation Cards -->
+                <div class="nav-cards-grid">
+                    <a href="#skills" class="nav-card" data-page="skills">
+                        <div class="nav-card-icon">⚡</div>
+                        <h3 class="nav-card-title">技能简历</h3>
+                        <p class="nav-card-description">专业技能与核心能力</p>
+                    </a>
+
+                    <a href="#projects" class="nav-card" data-page="projects">
+                        <div class="nav-card-icon">🚀</div>
+                        <h3 class="nav-card-title">项目展示</h3>
+                        <p class="nav-card-description">技术方案与实现细节</p>
+                    </a>
+
+                    <a href="#experience" class="nav-card" data-page="experience">
+                        <div class="nav-card-icon">📅</div>
+                        <h3 class="nav-card-title">时间轴</h3>
+                        <p class="nav-card-description">发展历程与教育背景</p>
+                    </a>
+
+                    <a href="#links" class="nav-card" data-page="links">
+                        <div class="nav-card-icon">🔗</div>
+                        <h3 class="nav-card-title">友链</h3>
+                        <p class="nav-card-description">力推</p>
+                    </a>
+                </div>
+
+                <!-- Personal contact card: replace the pending entries with your own URLs. -->
+                <section class="contact-card" aria-labelledby="contact-title">
+                    <img class="contact-avatar" src="http://fox-reg.imagency.cn/a/202611/07/6aef2ab02119e.jpg" alt="Async25 的个人头像" width="112" height="112" loading="lazy">
+                    <div class="contact-info">
+                        <p class="contact-kicker">LET'S CONNECT</p>
+                        <h2 id="contact-title">联系我</h2>
+                        <p class="contact-intro">Async25 · Embedded Engineer</p>
+                        <ul class="contact-links" aria-label="个人联系方式">
+                            <li><a class="contact-link" href="https://github.com/async25" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">GH</span><span>GitHub<small>@async25</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a></li>
+                            <li><a class="contact-link" href="https://t.me/SanyueQi" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">TG</span><span>Telegram<small>@SanyueQi</small></span></a></li>
+                            <li><a class="contact-link" href="https://space.bilibili.com/2141027128" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">B站</span><span>Bilibili<small>山高为峰_</small></span></a></li>
+                            <li><a class="contact-link" href="mailto:grcdync@proton.me" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">@</span><span>邮件<small>@grcdync@proton.me</small></span></a></li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+        </div>
+
+        <!-- Skills Page -->
+        <div id="page-skills" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1 class="page-title">技能简历</h1>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Skill cards will be generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="page-projects" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1 class="page-title">项目展示</h1>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project cards will be generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Detail Page -->
+        <div id="page-project-detail" class="page">
+            <div class="page-container project-detail-container">
+                <a href="#projects" class="project-detail-back">← 返回项目</a>
+                <div class="project-detail-hero">
+                    <img id="project-detail-image" class="project-detail-image" src="example.jpg" alt="项目预览">
+                    <div class="project-detail-heading">
+                        <p class="project-detail-kicker">PROJECT CASE STUDY</p>
+                        <h1 id="project-detail-title" class="page-title">项目详情</h1>
+                        <p id="project-detail-tech" class="project-detail-techline"></p>
+                    </div>
+                </div>
+                <div class="project-detail-body">
+                    <p id="project-detail-description" class="project-detail-description"></p>
+                    <div id="project-detail-content" class="project-detail-copy"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Page -->
+        <div id="page-experience" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1 class="page-title">时间轴</h1>
+                </div>
+
+                <div class="experience-timeline">
+                    <!-- Timeline items will be generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Links Page -->
+        <div id="page-links" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1 class="page-title">友链</h1>
+                </div>
+
+                <div class="links-grid">
+                    <!-- Link cards will be generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="player-track-info">
+            <div class="player-album-art" id="album-art">A</div>
+            <div class="player-text">
+                <div class="player-title" id="track-title">加载中...</div>
+                <div class="player-artist" id="track-artist">Async25</div>
+            </div>
+        </div>
+
+        <div class="player-visualizer">
+            <canvas id="audio-visualizer"></canvas>
+        </div>
+
+        <div class="player-progress">
+            <div class="progress-bar" id="progress-bar" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 / 0:00">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-time">
+                <span id="current-time">0:00</span>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="player-button" id="prev-button" aria-label="上一首">⏮</button>
+            <button class="player-button play-pause" id="play-pause-button" aria-label="播放">▶</button>
+            <button class="player-button" id="next-button" aria-label="下一首">⏭</button>
+        </div>
+
+        <div class="player-volume" aria-label="音量控制">
+            <button class="volume-mute-button" id="volume-mute-button" type="button" aria-label="静音">🔊</button>
+            <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="100" aria-label="音量" aria-valuetext="100%">
+            <span id="volume-value" class="volume-value">100%</span>
+        </div>
+
+        <div class="player-playlist-toggle" id="playlist-toggle">
+            播放列表 ▼
+        </div>
+
+        <div class="player-playlist" id="player-playlist">
+            <!-- Playlist items will be generated by JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/music-player.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/skills.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/experience.js"></script>
+    <script src="js/links.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
